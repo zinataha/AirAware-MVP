@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AirAware MVP</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+
+      background-image:
+        linear-gradient(rgba(244, 248, 251, 0.85), rgba(244, 248, 251, 0.85)),
+        url("https://images.unsplash.com/photo-1528459105426-b95e6b6b1f9b?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    header {
+      background: #2b7cff;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.12);
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 16px;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    input {
+      border: 1px solid #cfd8e3;
+    }
+
+    input:focus {
+      border-color: #2b7cff;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(43, 124, 255, 0.15);
+    }
+
+    button {
+      background: #2b7cff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 16px;
+      font-weight: 700;
+    }
+
+    button:hover {
+      filter: brightness(0.95);
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 16px;
+      background: #e8f0ff;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>AirAware MVP</h1>
+  <p>Air-quality recommendations for parents of children with asthma</p>
+</header>
+
+<div class="container">
+  <h2>Enter details</h2>
+
+  <label for="city">City:</label>
+  <input type="text" id="city" placeholder="e.g., Haifa" />
+
+  <label for="age">Child's age (1–18):</label>
+  <input type="number" id="age" placeholder="e.g., 8" min="1" max="18" />
+
+  <button onclick="generateRecommendation()">Get recommendation</button>
+
+  <div class="result" id="resultBox"></div>
+</div>
+
+<script>
+function generateRecommendation() {
+  const city = document.getElementById("city").value.trim();
+  const age = Number(document.getElementById("age").value);
+  const resultBox = document.getElementById("resultBox");
+
+  if (city === "" || isNaN(age)) {
+    alert("Please enter both city and child's age.");
+    return;
+  }
+
+  if (age < 1 || age > 18) {
+    alert("Child's age must be between 1 and 18.");
+    return;
+  }
+
+  const recommendations = [
+    "Air quality is expected to be low between 4:00–6:00 PM. It is best to stay indoors.",
+    "Air quality is moderate today. A short outdoor activity is acceptable.",
+    "Air quality is good in the morning. This is a suitable time for outdoor play."
+  ];
+
+  const randomIndex = Math.floor(Math.random() * recommendations.length);
+  const message = recommendations[randomIndex];
+
+  resultBox.style.display = "block";
+  resultBox.innerHTML = `
+    <h3>Personalized recommendation for ${city}</h3>
+    <p><strong>Child's age:</strong> ${age}</p>
+    <p><strong>${message}</strong></p>
+  `;
+}
+</script>
+
+</body>
+</html>
